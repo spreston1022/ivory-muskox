@@ -1,0 +1,38 @@
+{
+  "policies": [
+    {
+      "name": "auth0-inbound",
+      "policyType": "mcp-auth0-oauth-inbound",
+      "handler": {
+        "module": "$import(@zuplo/runtime/mcp-gateway)",
+        "export": "McpAuth0OAuthInboundPolicy",
+        "options": {
+          "auth0Domain": "$env(MCP_AUTH0_DOMAIN)",
+          "clientId": "$env(MCP_AUTH0_CLIENT_ID)",
+          "clientSecret": "$env(MCP_AUTH0_CLIENT_SECRET)"
+        }
+      }
+    },
+    {
+      "name": "remove-authorization-header",
+      "policyType": "remove-headers-inbound",
+      "handler": {
+        "module": "$import(@zuplo/runtime)",
+        "export": "RemoveHeadersInboundPolicy",
+        "options": {
+          "headers": [
+            "authorization"
+          ]
+        }
+      }
+    },
+    {
+      "name": "phi-scope-check",
+      "policyType": "custom-code-inbound",
+      "handler": {
+        "module": "$import(./modules/phi-scope-check)",
+        "export": "default"
+      }
+    }
+  ]
+}
